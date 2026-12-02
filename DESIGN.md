@@ -1,6 +1,6 @@
 # Hyprland Dotfiles — Design
 
-Status: **draft, under discussion**. Nothing is implemented yet; this file is the spec we build from.
+Status: **design agreed, not yet implemented**. This file is the spec we build from. Target: **Arch Linux**.
 
 ## 1. Principles
 
@@ -22,9 +22,13 @@ Status: **draft, under discussion**. Nothing is implemented yet; this file is th
 | Notifications | swaync |
 | Lock | hyprlock |
 | Idle | hypridle |
+| File manager | Dolphin (Qt, themed dark via qt6ct) |
+| Wallpaper | none: solid black from Hyprland's background colour |
 | Font | Iosevka (UI), Iosevka Term (terminal), Nerd Font symbols |
 
-Supporting tools (to confirm, §9): wpctl or brightnessctl for the OSD, grim + slurp for screenshots, cliphist, hyprpolkitagent, nm-applet, blueman.
+Supporting tools: wpctl and brightnessctl for the OSD, grim + slurp for screenshots, cliphist, hyprpicker, hyprpolkitagent, nm-applet, blueman, power-profiles-daemon, qt6ct.
+
+Not included: night light (no hyprsunset), wallpaper daemon.
 
 ## 3. Palette
 
@@ -32,7 +36,7 @@ There are nine greys, plus two status shades that are still greys: warnings use 
 
 | Token | Hex | Use |
 |---|---|---|
-| `bg0` | `#0a0a0a` | Wallpaper, lock background |
+| `bg0` | `#000000` | Desktop background, lock background (solid black) |
 | `bg1` | `#121212` | Bar, terminal background |
 | `bg2` | `#1a1a1a` | Menus, notifications, popups |
 | `bg3` | `#242424` | Hover, selected row |
@@ -76,7 +80,7 @@ These tokens live in `theme/` and are generated into each tool's format (§7).
 | `Super+Q` | Terminal (kitty) |
 | `Super+C` | Close window |
 | `Super+D` | rofi app launcher |
-| `Super+E` | File manager |
+| `Super+E` | Dolphin |
 | `Super+L` | Lock |
 | `Super+Esc` | Power menu (rofi) |
 | `Super+F` / `Super+M` | Fullscreen / maximize |
@@ -117,7 +121,9 @@ swaync/         config.json, style.css
 kitty/          kitty.conf, theme.conf (generated)
 zsh/            .zshrc, custom/ (OMZ custom dir: aliases, theme)
 gtk-3.0/ gtk-4.0/  dark theme settings
-install.sh      dependency check, backup, symlinks, theme generation
+qt6ct/          dark Qt theme so Dolphin matches
+systemd/        battery charge-limit unit
+install.sh      pacman/AUR packages, backup, symlinks, theme generation
 ```
 
 `theme/` produces the colour files for kitty, rofi, waybar, swaync, hyprlock and Hyprland, so changing a grey is a one-line edit.
@@ -137,10 +143,10 @@ A centred box 560px wide with a single column of 8 rows and a `bg2` background.
 
 ### swaync
 - **Toasts:** appear at the top right and close after 5s.
-- **Panel:** slides in from the right and holds the toggles (do-not-disturb, Wi-Fi, Bluetooth, night light) and the history.
+- **Panel:** slides in from the right and holds the toggles (do-not-disturb, Wi-Fi, Bluetooth) and the history.
 
 ### hyprlock
-A solid `bg0` background with an optional blurred screenshot (§9).
+A solid black (`bg0`) background; no screenshot, no blur.
 - **Clock:** a large clock in the centre, with the date in `fg2` below it.
 - **Password field:** a thin input with a `line` border that turns `fg0` while you type and is shown inverted on a wrong password.
 
@@ -164,13 +170,15 @@ The system also locks before sleep.
 - **Lid:** closing the lid on its own locks and suspends. With an external monitor attached, the built-in panel turns off instead.
 - **Battery:** notifications at 20%, 10% and 5%.
 - **Power profiles:** power-profiles-daemon, toggled from Waybar.
-- **Charge limit:** optional, see §9.
+- **Charge limit:** charging stops at 80%, set by a small systemd unit that writes `charge_control_end_threshold` at boot. The step is skipped if the laptop doesn't expose that file.
 
-## 9. Open questions
+## 9. Decisions log
 
-1. **Night light:** you dropped hyprsunset. Should we keep a night light, or skip it?
-2. **Wallpaper:** a solid `bg0`, a monochrome image (via hyprpaper or swww), or nothing?
-3. **Lock background:** a solid colour, or a blurred screenshot of the desktop?
-4. **Distro:** Arch? This decides the package names in `install.sh`.
-5. **Battery charge limit:** enable it (for example 80%), if your laptop supports one?
-6. **File manager:** keep yazi in kitty, or use a GUI one?
+| Question | Decision |
+|---|---|
+| Night light | Skipped |
+| Wallpaper | Solid black |
+| Lock background | Solid black |
+| Distro | Arch Linux |
+| Battery charge limit | Yes, 80% |
+| File manager | Dolphin |
