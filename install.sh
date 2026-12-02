@@ -11,7 +11,11 @@ sudo pacman -S --needed --noconfirm \
   playerctl pavucontrol hyprsunset gnome-themes-extra
 
 mkdir -p ~/.config
-for d in hypr mako waybar kitty wofi gtk-3.0 gtk-4.0; do ln -sfn "$PWD/$d" ~/.config/$d; done
+for d in hypr mako waybar kitty wofi gtk-3.0 gtk-4.0; do
+  t=~/.config/$d
+  [ -e "$t" ] && [ ! -L "$t" ] && mv "$t" "$t.bak.$(date +%s)"
+  ln -sfn "$PWD/$d" "$t"
+done
 
 # Auto-start Hyprland on login at tty1
 grep -q Hyprland ~/.bash_profile 2>/dev/null || cat >> ~/.bash_profile <<'P'
