@@ -8,10 +8,10 @@ sudo pacman -S --needed --noconfirm \
   kitty wofi waybar ttf-jetbrains-mono noto-fonts noto-fonts-emoji \
   pipewire pipewire-pulse wireplumber brightnessctl \
   mako libnotify grim slurp wl-clipboard cliphist hyprlock hypridle \
-  playerctl pavucontrol
+  playerctl pavucontrol hyprsunset gnome-themes-extra
 
 mkdir -p ~/.config
-for d in hypr mako waybar kitty; do ln -sfn "$PWD/$d" ~/.config/$d; done
+for d in hypr mako waybar kitty wofi gtk-3.0 gtk-4.0; do ln -sfn "$PWD/$d" ~/.config/$d; done
 
 # Auto-start Hyprland on login at tty1
 grep -q Hyprland ~/.bash_profile 2>/dev/null || cat >> ~/.bash_profile <<'P'

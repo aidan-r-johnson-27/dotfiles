@@ -14,6 +14,6 @@
 12. [x] Kitty config (font, padding, dark colors)
 13. [x] Better fonts (Noto + emoji, JetBrains Mono)
 14. [x] Audio mixer GUI (pavucontrol, click waybar volume)
-15. [ ] Wofi styling
-16. [ ] Night light (hyprsunset)
-17. [ ] Dark GTK theme
+15. [x] Wofi styling
+16. [x] Night light (hyprsunset)
+17. [x] Dark GTK theme
