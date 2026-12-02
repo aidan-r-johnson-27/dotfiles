@@ -3,5 +3,6 @@
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
   "modules-right": ["pulseaudio", "network", "battery", "tray"],
+  "pulseaudio": { "on-click": "pavucontrol" },
   "clock": { "format": "{:%a %d %b  %H:%M}" }
 }
