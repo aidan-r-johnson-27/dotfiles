@@ -22,6 +22,7 @@ Status: **design agreed, not yet implemented**. This file is the spec we build f
 | Notifications | swaync |
 | Lock | hyprlock |
 | Idle | hypridle |
+| Login | SDDM with a monochrome theme (solid black, Iosevka, clock + password field matching hyprlock) |
 | File manager | Dolphin (Qt, themed dark via qt6ct) |
 | Wallpaper | none: solid black from Hyprland's background colour |
 | Font | Iosevka (UI), Iosevka Term (terminal), Nerd Font symbols |
@@ -123,6 +124,7 @@ zsh/            .zshrc, custom/ (OMZ custom dir: aliases, theme)
 gtk-3.0/ gtk-4.0/  dark theme settings
 qt6ct/          dark Qt theme so Dolphin matches
 systemd/        battery charge-limit unit
+sddm/           monochrome SDDM theme + config (installed to /usr/share and /etc)
 install.sh      pacman/AUR packages, backup, symlinks, theme generation
 ```
 
@@ -167,6 +169,11 @@ The system also locks before sleep.
 - **Prompt:** a custom monochrome OMZ theme showing the path, the git branch and the exit status.
 - **Tools:** eza, bat and zoxide aliases.
 
+### Hardware
+- **GPU:** Intel or AMD integrated graphics, so no NVIDIA packages or environment variables.
+- **Display:** 1080p at scale 1.
+- **Keyboard:** US layout; key repeat starts after 250ms, then 40 characters a second.
+
 ### Apps
 | App | Source |
 |---|---|
@@ -204,3 +211,7 @@ There are no window rules or autostart for apps; they open wherever you are.
 | Extra apps | Spotify, Obsidian, Notion (AUR, unofficial), glow |
 | NordVPN | CLI + Waybar indicator |
 | App workspaces / autostart | None |
+| GPU | Intel/AMD integrated |
+| Login | SDDM, monochrome theme |
+| Display | 1080p, scale 1 |
+| Keyboard | US, 250ms delay, 40/s repeat |
