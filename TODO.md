@@ -1,19 +1,7 @@
-# QOL customizations (highest impact first)
-
-1. [x] Start polkit agent (GUI password prompts)
-2. [x] Notifications (mako)
-3. [x] Screenshots (grim + slurp, Print key)
-4. [x] Clipboard history (cliphist, Super+C)
-5. [x] Lock screen + idle (hyprlock, hypridle, Super+L)
-6. [x] Move windows with keys (Super+Shift+arrows)
-7. [x] Minimal waybar config
-8. [x] Scratchpad workspace (Super+S)
-9. [x] Solid wallpaper/background color
-10. [x] Power menu (Super+Escape: lock/logout/reboot/shutdown)
-11. [x] Media keys (playerctl)
-12. [x] Kitty config (font, padding, dark colors)
-13. [x] Better fonts (Noto + emoji, JetBrains Mono)
-14. [x] Audio mixer GUI (pavucontrol, click waybar volume)
-15. [x] Wofi styling
-16. [x] Night light (hyprsunset)
-17. [x] Dark GTK theme
+# Done
+Monochrome theme everywhere (Hyprland, waybar, wofi, mako, kitty, hyprlock, fish, starship, GTK dark).
+Polkit, notifications + volume/brightness OSD, screenshots (file + clipboard), clipboard history (text + images),
+lock/idle/suspend, night light, power menu, media keys, mic mute, colour picker, scratchpad, pin, maximize,
+resize keys, workspace back-and-forth/scroll/swipe, Alt+Tab, window swallowing, floating utility windows,
+tap-to-click, faster key repeat, auto-mount (udiskie), bluetooth (blueman), network applet (if NetworkManager),
+power profiles, XDG user dirs, Qt Wayland, file manager (yazi), upgraded terminal (fish, starship, eza, bat, zoxide, fzf).
