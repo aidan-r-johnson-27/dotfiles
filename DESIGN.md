@@ -1,6 +1,6 @@
 # Hyprland Dotfiles — Design
 
-Status: **design agreed, not yet implemented**. This file is the spec we build from. Target: **Arch Linux**.
+Status: **implemented** (first build). This file is the spec the config follows. Target: **Arch Linux**.
 
 ## 1. Principles
 

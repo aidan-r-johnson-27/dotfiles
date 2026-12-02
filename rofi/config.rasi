@@ -1,0 +1,17 @@
+configuration {
+    modi: "drun,window";
+    show-icons: false;
+    display-drun: "";
+    display-window: "";
+    display-emoji: "";
+    display-dmenu: "";
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+@theme "theme.rasi"
