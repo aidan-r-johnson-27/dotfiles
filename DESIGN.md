@@ -4,7 +4,7 @@ Status: **design agreed, not yet implemented**. This file is the spec we build f
 
 ## 1. Principles
 
-- **Monochrome minimal.** Only greys. Contrast and weight do the work an accent colour normally would.
+- **Monochrome minimal.** Only greys, and no coloured icons anywhere: Waybar uses Nerd Font glyphs, rofi shows no app icons, and the fetch logo is plain white. Contrast and weight do the work an accent colour normally would.
 - **One source of truth.** Colours, font and sizes are defined once and shared by every component.
 - **Laptop-first.** Battery, brightness, lid, touchpad and power are treated as first-class.
 - **Quiet motion.** Short, subtle animations that confirm an action, never decorate it.
@@ -134,7 +134,7 @@ install.sh      pacman/AUR packages, backup, symlinks, theme generation
 A thin full-width bar along the top, 26px high, on `bg1`.
 - **Left:** workspaces (numbers only, 1–5 always shown, active = `fg0` underline, occupied = `fg2`, empty = `mute`), then the submap indicator.
 - **Center:** clock (`HH:MM`); hover shows the date, and click opens a calendar.
-- **Right:** media (only while playing), mic and recording indicators, network, bluetooth, volume, brightness, power profile, battery, and the swaync bell.
+- **Right:** media (only while playing), mic and recording indicators, NordVPN (lock glyph; click to connect or disconnect, hover for the server), network, bluetooth, volume, brightness, power profile, battery, and the swaync bell.
 
 ### rofi
 A centred box 560px wide with a single column of 8 rows and a `bg2` background.
@@ -161,10 +161,26 @@ A solid black (`bg0`) background; no screenshot, no blur.
 The system also locks before sleep.
 
 ### kitty + zsh
-- **kitty:** no title bar, 8px padding, generated monochrome colours, the cursor trail off, and the `beam` cursor.
+- **kitty:** no title bar, 8px padding, generated monochrome colours, and the `beam` cursor with **cursor trail on**: a short smear follows the cursor as it moves.
+- **Fetch on open:** every new terminal runs fastfetch with a plain white Arch logo and stats (OS, kernel, uptime, packages, shell, WM, CPU, memory, battery). No colour blocks.
 - **zsh:** Oh My Zsh with the `git`, `fzf`, `zsh-autosuggestions`, `zsh-syntax-highlighting` and `sudo` plugins.
 - **Prompt:** a custom monochrome OMZ theme showing the path, the git branch and the exit status.
 - **Tools:** eza, bat and zoxide aliases.
+
+### Apps
+| App | Source |
+|---|---|
+| Firefox | pacman |
+| VSCodium | AUR `vscodium-bin` |
+| Claude Code | Anthropic's official installer |
+| NordVPN | AUR `nordvpn-bin`; enables `nordvpnd` and adds you to the `nordvpn` group |
+| Spotify | AUR `spotify` |
+| Obsidian | pacman |
+| Notion | AUR `notion-app-electron` (unofficial) |
+| glow | pacman |
+| Dolphin | pacman |
+
+There are no window rules or autostart for apps; they open wherever you are.
 
 ### Laptop
 - **Lid:** closing the lid on its own locks and suspends. With an external monitor attached, the built-in panel turns off instead.
@@ -182,3 +198,9 @@ The system also locks before sleep.
 | Distro | Arch Linux |
 | Battery charge limit | Yes, 80% |
 | File manager | Dolphin |
+| Fetch | fastfetch on every new terminal, monochrome |
+| Terminal animation | kitty cursor trail |
+| Claude | Claude Code CLI |
+| Extra apps | Spotify, Obsidian, Notion (AUR, unofficial), glow |
+| NordVPN | CLI + Waybar indicator |
+| App workspaces / autostart | None |
