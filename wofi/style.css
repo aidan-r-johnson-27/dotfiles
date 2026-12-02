@@ -1,7 +1,0 @@
-* { font-family: "JetBrainsMono Nerd Font", monospace; font-size: 13px; }
-window { background: rgba(10, 10, 10, 0.92); border: 1px solid #3a3a3a; border-radius: 8px; }
-#outer-box { padding: 8px; }
-#input { margin-bottom: 8px; padding: 6px 10px; background: #141414; color: #e6e6e6; border: 1px solid #2a2a2a; border-radius: 6px; box-shadow: none; }
-#entry { padding: 6px 10px; color: #9a9a9a; border-radius: 6px; }
-#entry:selected { background: #e6e6e6; outline: none; }
-#entry:selected #text { color: #0a0a0a; }
