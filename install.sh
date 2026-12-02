@@ -17,9 +17,10 @@ for d in hypr mako waybar kitty wofi gtk-3.0 gtk-4.0; do
   ln -sfn "$PWD/$d" "$t"
 done
 
-# Auto-start Hyprland on login at tty1
-grep -q Hyprland ~/.bash_profile 2>/dev/null || cat >> ~/.bash_profile <<'P'
-[ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = /dev/tty1 ] && exec Hyprland
-P
+# Auto-start Hyprland on login at tty1 (start-hyprland is the supported launcher)
+line='[ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = /dev/tty1 ] && exec start-hyprland'
+touch ~/.bash_profile
+sed -i '/exec Hyprland$/d' ~/.bash_profile
+grep -qF "$line" ~/.bash_profile || echo "$line" >> ~/.bash_profile
 
 echo "Done. Log out and back in on tty1."
