@@ -6,10 +6,11 @@ cd "$(dirname "$0")"
 sudo pacman -S --needed --noconfirm \
   hyprland xdg-desktop-portal-hyprland hyprpolkitagent \
   kitty wofi waybar ttf-dejavu \
-  pipewire pipewire-pulse wireplumber brightnessctl
+  pipewire pipewire-pulse wireplumber brightnessctl \
+  mako libnotify grim slurp wl-clipboard cliphist hyprlock hypridle
 
 mkdir -p ~/.config
-ln -sfn "$PWD/hypr" ~/.config/hypr
+for d in hypr mako waybar; do ln -sfn "$PWD/$d" ~/.config/$d; done
 
 # Auto-start Hyprland on login at tty1
 grep -q Hyprland ~/.bash_profile 2>/dev/null || cat >> ~/.bash_profile <<'P'
