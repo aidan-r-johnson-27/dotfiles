@@ -4,7 +4,7 @@ Status: **implemented** (first build). This file is the spec the config follows.
 
 ## 1. Principles
 
-- **Monochrome minimal.** Only greys, and no coloured icons anywhere: Waybar uses Nerd Font glyphs, rofi shows no app icons, and the fetch logo is plain white. Contrast and weight do the work an accent colour normally would.
+- **Monochrome minimal.** Only greys on the desktop, and no coloured icons anywhere (the terminal is the one exception, see below): Waybar uses Nerd Font glyphs, rofi shows no app icons, and the fetch logo is plain white. Contrast and weight do the work an accent colour normally would.
 - **One source of truth.** Colours, font and sizes are defined once and shared by every component.
 - **Laptop-first.** Battery, brightness, lid, touchpad and power are treated as first-class.
 - **Quiet motion.** Short, subtle animations that confirm an action, never decorate it.
@@ -51,6 +51,17 @@ There are nine greys, plus two status shades that are still greys: warnings use 
 - **Warning** (battery ≤20%): `fg0` in bold.
 
 These tokens live in `theme/` and are generated into each tool's format (§7).
+
+**Terminal colours.** kitty keeps the grey base (background, foreground, black/white) but gets soft, slightly desaturated ANSI colours (`term_*` in `theme/palette.sh`) so tools can signal meaning:
+
+| Colour | Normal / bright | Used for |
+|---|---|---|
+| red | `#d98a8a` / `#e8a3a3` | unknown command, failed exit code |
+| green | `#9cc48a` / `#b2d6a1` | valid command, success arrow, executables |
+| yellow | `#d9c08a` / `#e6d1a3` | strings, git dirty mark |
+| blue | `#8aa8d9` / `#a3bde6` | prompt path, directories |
+| magenta | `#b89ad9` / `#cab0e6` | git branch, keywords, separators |
+| cyan | `#8ac4c4` / `#a3d6d6` | flags/options, symlinks |
 
 ## 4. Typography and geometry
 
@@ -168,7 +179,9 @@ The system also locks before sleep.
 - **kitty:** no title bar, 8px padding, generated monochrome colours, and the `beam` cursor with **cursor trail on**: a short smear follows the cursor as it moves.
 - **Fetch on open:** every new terminal runs fastfetch: a block-letter **ARCH** banner (white face, grey shadow) on top, then a short stat list (kernel, uptime, packages, WM, CPU, memory, battery). No colour anywhere.
 - **zsh:** Oh My Zsh with the `git`, `fzf`, `zsh-autosuggestions`, `zsh-syntax-highlighting` and `sudo` plugins.
-- **Prompt:** a custom monochrome OMZ theme showing the path, the git branch and the exit status.
+- **Prompt:** a custom OMZ theme: path (blue, bold), git branch (magenta, yellow `*` when dirty), and a `›` that is green after success or red with the exit code after a failure.
+- **Syntax highlighting:** commands turn green as you type when they exist, red when they don't; strings yellow, flags cyan, paths underlined.
+- **Colour in tools:** eza/ls, bat, fzf and git all use the ANSI palette.
 - **Tools:** eza, bat and zoxide aliases.
 
 ### Hardware
@@ -209,6 +222,7 @@ There are no window rules or autostart for apps; they open wherever you are.
 | Battery charge limit | Yes, 80% |
 | File manager | Dolphin |
 | Fetch | fastfetch on every new terminal, monochrome |
+| Terminal colours | Soft ANSI palette in kitty only; desktop stays grey |
 | Terminal animation | kitty cursor trail |
 | Claude | Claude Code CLI |
 | Extra apps | Spotify, Obsidian, Notion (AUR, unofficial), glow |

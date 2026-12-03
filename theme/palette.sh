@@ -13,3 +13,13 @@ fg0=f2f2f2   # active border, focus, emphasis
 
 font_ui="JetBrainsMono Nerd Font"
 font_term="JetBrainsMono Nerd Font"
+
+# Terminal ANSI colours (kitty only; the rest of the desktop stays grey).
+# Soft, slightly desaturated so they sit quietly on the bg1 background.
+#            normal  bright
+term_red=(   d98a8a  e8a3a3 )
+term_green=( 9cc48a  b2d6a1 )
+term_yellow=(d9c08a  e6d1a3 )
+term_blue=(  8aa8d9  a3bde6 )
+term_magenta=(b89ad9 cab0e6 )
+term_cyan=(  8ac4c4  a3d6d6 )

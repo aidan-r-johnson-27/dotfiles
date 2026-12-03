@@ -41,7 +41,7 @@ done
   echo "}"
 } > rofi/colors.rasi
 
-# kitty: greys for the ANSI palette, keeping normal/bright distinct
+# kitty: grey base, soft colours for ANSI 1-6 (from term_* in palette.sh)
 {
   echo "# $hdr"
   echo "font_family $font_term"
@@ -55,7 +55,12 @@ done
   echo "active_border_color #$fg0"
   echo "inactive_border_color #$line"
   echo "color0 #$bg2";  echo "color8  #$mute"
-  for i in 1 2 3 4 5 6; do echo "color$i #$fg2"; echo "color$((i+8)) #$fg0"; done
+  i=1
+  for c in red green yellow blue magenta cyan; do
+    eval "pair=(\"\${term_$c[@]}\")"
+    echo "color$i #${pair[0]}"; echo "color$((i+8)) #${pair[1]}"
+    i=$((i+1))
+  done
   echo "color7 #$fg1";  echo "color15 #$fg0"
 } > kitty/theme.conf
 
