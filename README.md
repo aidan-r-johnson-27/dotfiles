@@ -2,7 +2,7 @@
 
 Monochrome, minimal Hyprland setup for an Arch Linux laptop.
 
-Hyprland (Lua config) · kitty · zsh + Oh My Zsh · Waybar · rofi · swaync · hyprlock · hypridle · SDDM · Iosevka
+Hyprland (Lua config) · kitty · zsh + Oh My Zsh · Waybar · rofi · swaync · hyprlock · hypridle · SDDM · JetBrains Mono
 
 ## Install
 

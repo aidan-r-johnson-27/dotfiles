@@ -1,8 +1,8 @@
 @import "colors.css";
 
 * {
-    font-family: "Iosevka Nerd Font";
-    font-size: 13px;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
     min-height: 0;
     border: none;
     border-radius: 0;
@@ -45,7 +45,7 @@ tooltip label { color: @fg1; }
 #clock { color: @fg0; font-weight: bold; }
 
 #mpris, #custom-mic, #custom-vpn, #network, #bluetooth, #wireplumber,
-#backlight, #power-profiles-daemon, #battery, #custom-notification, #clock {
+#backlight, #custom-awake, #custom-eco, #battery, #custom-notification, #clock {
     padding: 0 8px;
 }
 
@@ -56,9 +56,13 @@ tooltip label { color: @fg1; }
 #bluetooth.off, #bluetooth.disabled,
 #wireplumber.muted,
 #custom-vpn.off,
-#custom-mic.muted { color: @mute; }
+#custom-mic.muted,
+#custom-awake.off,
+#custom-eco.off { color: @mute; }
 
-#custom-mic.live { color: @fg0; }
+#custom-mic.live,
+#custom-awake.on,
+#custom-eco.on { color: @fg0; }
 
 /* Critical states: inverted */
 #battery.warning:not(.charging) { color: @fg0; font-weight: bold; }

@@ -20,7 +20,8 @@
     "bluetooth",
     "wireplumber",
     "backlight",
-    "power-profiles-daemon",
+    "custom/awake",
+    "custom/eco",
     "battery",
     "custom/notification"
   ],
@@ -108,15 +109,19 @@
     "on-scroll-up": "brightnessctl -q s 5%+",
     "on-scroll-down": "brightnessctl -q s 5%-"
   },
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "profile: {profile}",
-    "format-icons": {
-      "default": "󰾅",
-      "performance": "󰓅",
-      "balanced": "󰾅",
-      "power-saver": "󰾆"
-    }
+  "custom/awake": {
+    "exec": "~/.config/waybar/scripts/awake.sh",
+    "return-type": "json",
+    "interval": 30,
+    "on-click": "~/.config/waybar/scripts/awake.sh toggle",
+    "signal": 10
+  },
+  "custom/eco": {
+    "exec": "~/.config/waybar/scripts/eco.sh",
+    "return-type": "json",
+    "interval": 10,
+    "on-click": "~/.config/waybar/scripts/eco.sh toggle",
+    "signal": 9
   },
   "battery": {
     "states": {

@@ -11,5 +11,5 @@ fg2=a0a0a0   # secondary text
 fg1=d4d4d4   # primary text
 fg0=f2f2f2   # active border, focus, emphasis
 
-font_ui="Iosevka Nerd Font"
-font_term="IosevkaTerm Nerd Font"
+font_ui="JetBrainsMono Nerd Font"
+font_term="JetBrainsMono Nerd Font"

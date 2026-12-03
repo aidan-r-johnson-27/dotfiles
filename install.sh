@@ -25,7 +25,7 @@ pkgs=(
   # hardware
   networkmanager network-manager-applet bluez bluez-utils blueman power-profiles-daemon
   # fonts
-  ttf-iosevka-nerd ttf-iosevkaterm-nerd noto-fonts noto-fonts-emoji
+  ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
   # terminal
   kitty zsh zsh-autosuggestions zsh-syntax-highlighting fzf zoxide eza bat
   neovim fastfetch git curl base-devel man-db

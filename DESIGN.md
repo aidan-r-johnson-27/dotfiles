@@ -22,10 +22,10 @@ Status: **implemented** (first build). This file is the spec the config follows.
 | Notifications | swaync |
 | Lock | hyprlock |
 | Idle | hypridle |
-| Login | SDDM with a monochrome theme (solid black, Iosevka, clock + password field matching hyprlock) |
+| Login | SDDM with a monochrome theme (solid black, JetBrains Mono, clock + password field matching hyprlock) |
 | File manager | Dolphin (Qt, themed dark via qt6ct) |
 | Wallpaper | none: solid black from Hyprland's background colour |
-| Font | Iosevka (UI), Iosevka Term (terminal), Nerd Font symbols |
+| Font | JetBrains Mono Nerd Font (UI and terminal) |
 
 Supporting tools: wpctl and brightnessctl for the OSD, grim + slurp for screenshots, cliphist, hyprpicker, hyprpolkitagent, nm-applet, blueman, power-profiles-daemon, qt6ct.
 
@@ -54,7 +54,7 @@ These tokens live in `theme/` and are generated into each tool's format (§7).
 
 ## 4. Typography and geometry
 
-- **Fonts:** Iosevka at 11pt for the bar, rofi and swaync; Iosevka Term at 11pt in kitty; Iosevka at 48pt for the hyprlock clock.
+- **Fonts:** JetBrains Mono Nerd Font everywhere: 12px in the bar and swaync, 10.5pt in rofi, GTK/Qt and kitty; large for the hyprlock clock.
 - **Gaps:** 4px inner, 8px outer.
 - **Borders:** 1px; `fg0` when active, `line` when inactive.
 - **Corner radius:** 6px on windows, rofi, swaync and the lock input field. The bar is square because it runs edge to edge.
@@ -136,7 +136,9 @@ install.sh      pacman/AUR packages, backup, symlinks, theme generation
 A thin full-width bar along the top, 26px high, on `bg1`.
 - **Left:** workspaces (numbers only, 1–5 always shown, active = `fg0` underline, occupied = `fg2`, empty = `mute`), then the submap indicator.
 - **Center:** clock (`HH:MM`); hover shows the date, and click opens a calendar.
-- **Right:** media (only while playing), mic and recording indicators, NordVPN (lock glyph; click to connect or disconnect, hover for the server), network, bluetooth, volume, brightness, power profile, battery, and the swaync bell.
+- **Right:** media (only while playing), mic and recording indicators, NordVPN (lock glyph; click to connect or disconnect, hover for the server), network, bluetooth, volume, brightness, stay-awake toggle, eco-mode toggle, battery, and the swaync bell.
+- **Stay awake:** click to hold a systemd idle+sleep inhibitor, so hypridle never locks, blanks or suspends. Lit (`fg0`) when on.
+- **Eco mode:** click to switch power-profiles-daemon to `power-saver`; click again to return to the previous profile. Lit when on.
 
 ### rofi
 A centred box 560px wide with a single column of 8 rows and a `bg2` background.
@@ -155,7 +157,6 @@ A solid black (`bg0`) background; no screenshot, no blur.
 ### hypridle
 | Idle time | Action |
 |---|---|
-| 2:30 | Dim to 20% brightness |
 | 5:00 | Lock |
 | 5:30 | Screen off (DPMS) |
 | 15:00 | Suspend, when on battery only |
@@ -192,7 +193,8 @@ There are no window rules or autostart for apps; they open wherever you are.
 ### Laptop
 - **Lid:** closing the lid on its own locks and suspends. With an external monitor attached, the built-in panel turns off instead.
 - **Battery:** notifications at 20%, 10% and 5%.
-- **Power profiles:** power-profiles-daemon, toggled from Waybar.
+- **Power profiles:** power-profiles-daemon; the Waybar eco toggle switches power-saver on and off.
+- **Brightness:** manual only. Nothing dims or adjusts it automatically.
 - **Charge limit:** charging stops at 80%, set by a small systemd unit that writes `charge_control_end_threshold` at boot. The step is skipped if the laptop doesn't expose that file.
 
 ## 9. Decisions log
@@ -215,3 +217,5 @@ There are no window rules or autostart for apps; they open wherever you are.
 | Login | SDDM, monochrome theme |
 | Display | 1080p, scale 1 |
 | Keyboard | US, 250ms delay, 40/s repeat |
+| Auto brightness / idle dim | Off |
+| Font | JetBrains Mono Nerd Font |

@@ -1,8 +1,8 @@
 @import "colors.css";
 
 * {
-    font-family: "Iosevka Nerd Font";
-    font-size: 13px;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
     box-shadow: none;
     text-shadow: none;
 }

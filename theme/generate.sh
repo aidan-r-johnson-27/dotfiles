@@ -37,7 +37,7 @@ done
   echo "/* $hdr */"
   echo "* {"
   for n in "${names[@]}"; do echo "    $n: #${!n};"; done
-  echo "    font: \"$font_ui 11\";"
+  echo "    font: \"$font_ui 10.5\";"
   echo "}"
 } > rofi/colors.rasi
 
