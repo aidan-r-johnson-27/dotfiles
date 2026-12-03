@@ -18,3 +18,10 @@ hl.window_rule({
   match = { title = "^(Picture-in-Picture|Picture in picture)$" },
   float = true, pin = true, size = "480 270",
 })
+
+-- Ignore apps asking to start maximized (kitty does), so new windows tile with dwindle.
+hl.window_rule({
+  name  = "suppress-maximize",
+  match = { class = ".*" },
+  suppress_event = "maximize",
+})

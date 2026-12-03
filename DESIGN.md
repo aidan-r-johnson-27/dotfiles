@@ -69,6 +69,7 @@ These tokens live in `theme/` and are generated into each tool's format (§7).
   - Borders and the fade-in of new windows run at 150ms.
 - **Dimming:** a slight dim on inactive windows (0.08).
 - **Floating by default:** pavucontrol, blueman, nm-connection-editor, file pickers, the polkit agent and picture-in-picture windows.
+- **No auto-maximize:** maximize requests from apps (kitty sends one) are ignored, so every new window tiles with dwindle.
 - **Window swallowing:** kitty swallows GUI apps launched from it.
 - **Special workspace:** `magic`, a scratchpad.
 
@@ -165,7 +166,7 @@ The system also locks before sleep.
 
 ### kitty + zsh
 - **kitty:** no title bar, 8px padding, generated monochrome colours, and the `beam` cursor with **cursor trail on**: a short smear follows the cursor as it moves.
-- **Fetch on open:** every new terminal runs fastfetch with a plain white Arch logo and stats (OS, kernel, uptime, packages, shell, WM, CPU, memory, battery). No colour blocks.
+- **Fetch on open:** every new terminal runs fastfetch: a block-letter **ARCH** banner (white face, grey shadow) on top, then a short stat list (kernel, uptime, packages, WM, CPU, memory, battery). No colour anywhere.
 - **zsh:** Oh My Zsh with the `git`, `fzf`, `zsh-autosuggestions`, `zsh-syntax-highlighting` and `sudo` plugins.
 - **Prompt:** a custom monochrome OMZ theme showing the path, the git branch and the exit status.
 - **Tools:** eza, bat and zoxide aliases.
