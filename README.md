@@ -25,7 +25,7 @@ SDDM's copy lives in `/usr/share/sddm/themes/mono`, so re-run `./install.sh` to 
 | Keys | Action |
 |---|---|
 | `Super+Q` / `Super+C` | Terminal / close window |
-| `Super+D` | App launcher |
+| `Super+R` | App launcher |
 | `Super+E` | Dolphin |
 | `Super+L` / `Super+Esc` | Lock / power menu |
 | `Super+Shift+V` / `Super+.` | Clipboard history / emoji |

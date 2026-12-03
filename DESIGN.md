@@ -80,7 +80,7 @@ These tokens live in `theme/` and are generated into each tool's format (§7).
 |---|---|
 | `Super+Q` | Terminal (kitty) |
 | `Super+C` | Close window |
-| `Super+D` | rofi app launcher |
+| `Super+R` | rofi app launcher |
 | `Super+E` | Dolphin |
 | `Super+L` | Lock |
 | `Super+Esc` | Power menu (rofi) |

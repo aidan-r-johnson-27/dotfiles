@@ -6,7 +6,7 @@ local function run(keys, cmd, opts) hl.bind(keys, hl.dsp.exec_cmd(cmd), opts) en
 
 -- Apps and menus
 run(m .. "Q", "kitty")
-run(m .. "D", "rofi -show drun")
+run(m .. "R", "rofi -show drun")
 run(m .. "E", "dolphin")
 run(m .. "L", "loginctl lock-session")
 run(m .. "Escape", R .. "power.sh")
