@@ -1,5 +1,6 @@
-#!/bin/sh
-c=$(printf 'lock\nsuspend\nlogout\nreboot\nshutdown' | wofi --dmenu -p power -L 6) || exit 0
+#!/usr/bin/env bash
+# Power menu.
+c=$(printf 'lock\nsuspend\nlogout\nreboot\nshutdown\n' | rofi -dmenu -i -l 5) || exit 0
 case $c in
   lock)     loginctl lock-session ;;
   suspend)  systemctl suspend ;;

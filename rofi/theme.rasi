@@ -1,0 +1,69 @@
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg1;
+    spacing: 0;
+}
+
+window {
+    width: 560px;
+    location: center;
+    anchor: center;
+    background-color: @bg2;
+    border: 1px;
+    border-color: @line;
+    border-radius: 6px;
+}
+
+mainbox {
+    padding: 8px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 8px 10px;
+    margin: 0 0 8px 0;
+    border: 0 0 1px 0;
+    border-color: @line;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @fg0;
+    margin: 0 10px 0 0;
+}
+
+entry {
+    text-color: @fg0;
+    placeholder: "";
+    cursor: text;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element normal.normal, element alternate.normal { text-color: @fg2; }
+element selected.normal { background-color: @bg3; text-color: @fg0; }
+element normal.active, element alternate.active { text-color: @fg0; }
+element selected.active { background-color: @fg0; text-color: @bg0; }
+element normal.urgent, element alternate.urgent, element selected.urgent { background-color: @fg0; text-color: @bg0; }
+
+message {
+    padding: 6px 10px;
+}
+textbox { text-color: @fg2; }

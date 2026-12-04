@@ -1,33 +1,35 @@
 # dotfiles
 
-Minimal, monochrome Hyprland (0.55+, Lua config) for Arch after an `archinstall` minimal profile.
+Monochrome, minimal Hyprland setup for an Arch Linux laptop.
+
+Hyprland (Lua config) · kitty · zsh + Oh My Zsh · Waybar · rofi · swaync · hyprlock · hypridle · SDDM · JetBrains Mono
+
+## Install
 
 ```sh
-git clone <repo> ~/dotfiles && ~/dotfiles/install.sh && sudo reboot
+git clone https://github.com/aidan-r-johnson-27/dotfiles ~/dotfiles
+cd ~/dotfiles && ./install.sh
 ```
-Log in on tty1 and Hyprland starts. Existing configs are moved to `*.bak.<time>`.
 
-## Keys (Super = ⊞)
+The installer installs packages (pacman + AUR via paru), Oh My Zsh and Claude Code, links every config into `~/.config`
+(backing up anything already there), installs the SDDM theme and the 80% charge-limit service, and enables the services.
+Reboot afterwards and pick the Hyprland session in SDDM. Then run `nordvpn login` and `claude` once to sign in.
 
-| Key | Action |
+## Change the colours
+
+Edit `theme/palette.sh`, then run `./theme/generate.sh` and reload (`Super+Shift+R`).
+SDDM's copy lives in `/usr/share/sddm/themes/mono`, so re-run `./install.sh` to update the login screen.
+
+## Keys
+
+| Keys | Action |
 |---|---|
-| Super+Q / Super+C | terminal / close window |
-| Super+D / Super+E | app launcher / file manager (yazi) |
-| Super+F / Super+M | fullscreen / maximize |
-| Super+V / Super+P / Super+T | float / pin / toggle split |
-| Super+arrows | focus (Shift: move, Ctrl: resize) |
-| Super+1–9 | workspace (Shift: move window); same key again goes back |
-| Super+Tab / Alt+Tab | previous workspace / cycle windows |
-| Super+scroll, 3-finger swipe | switch workspace |
-| Super+S / Super+Shift+S | scratchpad / send to scratchpad |
-| Super+Shift+V | clipboard history |
-| Super+Shift+C | colour picker |
-| Super+N / Super+Shift+N | dismiss / restore notifications |
-| Super+Shift+B | toggle bar |
-| Print / Shift+Print | screenshot area / screen (saved + copied) |
-| Super+L / Super+Esc | lock / power menu |
-| Super+Shift+R / Super+Shift+E | reload config / exit Hyprland |
+| `Super+Q` / `Super+C` | Terminal / close window |
+| `Super+R` | App launcher |
+| `Super+E` | Dolphin |
+| `Super+L` / `Super+Esc` | Lock / power menu |
+| `Super+Shift+V` / `Super+.` | Clipboard history / emoji |
+| `Super+N` / `Super+Shift+N` | Notification panel / do not disturb |
+| `Print` / `Shift+Print` | Screenshot area / full screen |
 
-## Terminal
-kitty + fish + starship, with `eza` (ls), `bat` (cat), `zoxide` (cd), `fzf` (Ctrl+R/Ctrl+T), `yazi`, `nvim`, `btop`.
-Abbreviations: `up` (update), `in` (install), `y` (yazi).
+The full list is in [DESIGN.md](DESIGN.md#6-keybindings).

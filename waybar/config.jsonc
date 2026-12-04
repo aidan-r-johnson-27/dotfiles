@@ -1,24 +1,166 @@
+// Thin monochrome top bar. See DESIGN.md section 8.
 {
   "layer": "top",
+  "position": "top",
   "height": 26,
   "spacing": 0,
-  "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["clock"],
-  "modules-right": ["tray", "cpu", "memory", "backlight", "pulseaudio", "network", "battery"],
-  "hyprland/workspaces": { "format": "{id}" },
-  "hyprland/window": { "max-length": 50, "separate-outputs": true },
-  "clock": { "format": "{:%a %d %b  %H:%M}", "tooltip-format": "<tt>{calendar}</tt>" },
-  "cpu": { "format": "cpu {usage}%", "interval": 5 },
-  "memory": { "format": "mem {percentage}%", "interval": 5 },
-  "backlight": { "format": "bri {percent}%" },
-  "pulseaudio": { "format": "vol {volume}%", "format-muted": "vol muted", "on-click": "pavucontrol" },
+  "reload_style_on_change": true,
+  "modules-left": [
+    "hyprland/workspaces",
+    "hyprland/submap"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "mpris",
+    "custom/mic",
+    "custom/vpn",
+    "network",
+    "bluetooth",
+    "wireplumber",
+    "backlight",
+    "custom/awake",
+    "custom/eco",
+    "battery",
+    "custom/notification"
+  ],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "persistent-workspaces": {
+      "*": 5
+    },
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+  },
+  "hyprland/submap": {
+    "format": "{}"
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}",
+    "format-alt": "{:%a %d %b  %H:%M}",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<b><u>{}</u></b>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode"
+    }
+  },
+  "mpris": {
+    "format": "{status_icon} {title}",
+    "format-paused": "{status_icon} {title}",
+    "max-length": 40,
+    "status-icons": {
+      "playing": "",
+      "paused": ""
+    },
+    "on-click": "playerctl play-pause"
+  },
+  "custom/mic": {
+    "exec": "~/.config/waybar/scripts/mic.sh",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "~/.config/hypr/scripts/osd.sh mic"
+  },
+  "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn.sh",
+    "return-type": "json",
+    "interval": 5,
+    "on-click": "~/.config/waybar/scripts/vpn.sh toggle",
+    "signal": 8
+  },
   "network": {
-    "format-wifi": "wifi {signalStrength}%", "format-ethernet": "eth", "format-disconnected": "offline",
-    "tooltip-format": "{essid} {ipaddr}", "on-click": "kitty -e nmtui"
+    "format-wifi": "󰖩",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
+    "format-disabled": "󰖪",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "tooltip-format-disconnected": "offline",
+    "on-click": "kitty -e nmtui"
+  },
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": " {num_connections}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+  "wireplumber": {
+    "format": "{icon} {volume}",
+    "format-muted": "󰝟",
+    "format-icons": [
+      "",
+      "",
+      ""
+    ],
+    "on-click": "pavucontrol",
+    "on-click-right": "~/.config/hypr/scripts/osd.sh mute",
+    "scroll-step": 5
+  },
+  "backlight": {
+    "format": "󰃠 {percent}",
+    "on-scroll-up": "brightnessctl -q s 5%+",
+    "on-scroll-down": "brightnessctl -q s 5%-"
+  },
+  "custom/awake": {
+    "exec": "~/.config/waybar/scripts/awake.sh",
+    "return-type": "json",
+    "interval": 30,
+    "on-click": "~/.config/waybar/scripts/awake.sh toggle",
+    "signal": 10
+  },
+  "custom/eco": {
+    "exec": "~/.config/waybar/scripts/eco.sh",
+    "return-type": "json",
+    "interval": 10,
+    "on-click": "~/.config/waybar/scripts/eco.sh toggle",
+    "signal": 9
   },
   "battery": {
-    "states": { "warning": 25, "critical": 10 },
-    "format": "bat {capacity}%", "format-charging": "chg {capacity}%", "format-full": "bat full"
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{icon} {capacity}",
+    "format-charging": "󰂄 {capacity}",
+    "format-plugged": "󰚥 {capacity}",
+    "format-icons": [
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "tooltip-format": "{timeTo}"
   },
-  "tray": { "spacing": 8 }
+  "custom/notification": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "escape": true,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "•",
+      "none": "",
+      "dnd-notification": "•",
+      "dnd-none": "",
+      "inhibited-notification": "•",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "•",
+      "dnd-inhibited-none": ""
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  }
 }
