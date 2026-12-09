@@ -1,15 +1,31 @@
 #!/usr/bin/env bash
-# NordVPN indicator. "vpn.sh toggle" connects or disconnects.
-command -v nordvpn >/dev/null || { echo '{"text":""}'; exit; }
-s=$(nordvpn status 2>/dev/null)
+# NordVPN Chicago indicator, driven by the NetworkManager OpenVPN connection below.
+# "vpn.sh toggle" connects or disconnects.
+lock_on=$'\U000f033e'  # Nerd Font closed lock, shown when connected.
+lock_off=$'\U000f033f'  # Nerd Font open lock, shown when off or connecting.
+conn=nord-chicago  # NetworkManager connection imported from ~/nordvpn/chicago.
+
+if ! nmcli -t -f NAME con show | grep -qx "$conn"; then  # Not imported yet, so hide the button.
+  echo '{"text":""}'; exit
+fi
+state=$(nmcli -t -f NAME,STATE con show --active | awk -F: -v name="$conn" '$1 == name {print $2}')  # Empty, activating or activated.
+
 if [ "$1" = toggle ]; then
-  if grep -q "Status: Connected" <<<"$s"; then nordvpn disconnect; else nordvpn connect; fi >/dev/null
+  if [ -n "$state" ]; then  # Connected or connecting, so take it down.
+    nmcli con down "$conn" >/dev/null 2>&1
+  else
+    pkill -RTMIN+8 waybar  # Show the connecting state while nmcli blocks.
+    if ! err=$(nmcli con up "$conn" 2>&1); then  # Bad credentials or no route to the server.
+      notify-send "VPN failed" "$err"
+    fi
+  fi
   pkill -RTMIN+8 waybar; exit
 fi
-if grep -q "Status: Connected" <<<"$s"; then
-  srv=$(awk -F': ' '/Hostname|Server/ {print $2; exit}' <<<"$s")
-  city=$(awk -F': ' '/City/ {print $2}' <<<"$s")
-  echo "{\"text\":\"\",\"class\":\"on\",\"tooltip\":\"nordvpn: $city\\n$srv\"}"
+
+if [ "$state" = activated ]; then
+  echo '{"text":"'"$lock_on"'","class":"on","tooltip":"nordvpn: chicago"}'
+elif [ "$state" = activating ]; then
+  echo '{"text":"'"$lock_off"'","class":"off","tooltip":"nordvpn: connecting…"}'
 else
-  echo '{"text":"","class":"off","tooltip":"nordvpn: disconnected"}'
+  echo '{"text":"'"$lock_off"'","class":"off","tooltip":"nordvpn: disconnected"}'
 fi
