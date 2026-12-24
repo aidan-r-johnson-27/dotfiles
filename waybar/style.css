@@ -45,7 +45,7 @@ tooltip label { color: @fg1; }
 #clock { color: @fg0; font-weight: bold; }
 
 #mpris, #custom-mic, #custom-vpn, #network, #bluetooth, #wireplumber,
-#backlight, #custom-awake, #custom-eco, #battery, #custom-notification, #clock {
+#backlight, #custom-rotate, #custom-awake, #custom-eco, #battery, #custom-notification, #clock {
     padding: 0 8px;
 }
 
@@ -57,10 +57,12 @@ tooltip label { color: @fg1; }
 #wireplumber.muted,
 #custom-vpn.off,
 #custom-mic.muted,
+#custom-rotate.off,
 #custom-awake.off,
 #custom-eco.off { color: @mute; }
 
 #custom-mic.live,
+#custom-rotate.on,
 #custom-awake.on,
 #custom-eco.on { color: @fg0; }
 

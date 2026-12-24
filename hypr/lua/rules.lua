@@ -25,3 +25,10 @@ hl.window_rule({
   match = { class = ".*" },
   suppress_event = "maximize",
 })
+
+-- Story (game): standalone floating window, centred with room above and below.
+hl.window_rule({
+  name  = "float-story",
+  match = { class = "^story$" },
+  float = true, center = true, size = "1280 900",
+})
