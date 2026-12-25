@@ -148,9 +148,10 @@ install.sh      pacman/AUR packages, backup, symlinks, theme generation
 A thin full-width bar along the top, 26px high, on `bg1`.
 - **Left:** workspaces (numbers only, 1–5 always shown, active = `fg0` underline, occupied = `fg2`, empty = `mute`), then the submap indicator.
 - **Center:** clock (`HH:MM`); hover shows the date, and click opens a calendar.
-- **Right:** media (only while playing), mic and recording indicators, NordVPN (lock glyph; click to connect or disconnect, hover for the server), network, bluetooth, volume, brightness, stay-awake toggle, eco-mode toggle, battery, and the swaync bell.
+- **Right:** media (only while playing), mic and recording indicators, NordVPN (lock glyph; click to connect or disconnect, hover for the server), network, bluetooth, volume, brightness, stay-awake toggle, eco-mode toggle, power-saving button, battery, and the swaync bell.
 - **Stay awake:** click to hold a systemd idle+sleep inhibitor, so hypridle never locks, blanks or suspends. Lit (`fg0`) when on.
 - **Eco mode:** click to switch power-profiles-daemon to `power-saver`; click again to return to the previous profile. Lit when on.
+- **Power saving:** click to lock, turn the screen off and hold `power-saver` until you unlock. Suspend is blocked meanwhile, so an always-on machine keeps running.
 
 ### rofi
 A centred box 560px wide with a single column of 8 rows and a `bg2` background.

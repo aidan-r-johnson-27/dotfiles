@@ -45,7 +45,7 @@ tooltip label { color: @fg1; }
 #clock { color: @fg0; font-weight: bold; }
 
 #mpris, #custom-mic, #custom-vpn, #network, #bluetooth, #wireplumber,
-#backlight, #custom-rotate, #custom-awake, #custom-eco, #battery, #custom-notification, #clock {
+#backlight, #custom-rotate, #custom-awake, #custom-eco, #custom-powersave, #battery, #custom-notification, #clock {
     padding: 0 8px;
 }
 

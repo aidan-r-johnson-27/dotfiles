@@ -23,6 +23,7 @@
     "custom/rotate",
     "custom/awake",
     "custom/eco",
+    "custom/powersave",
     "battery",
     "custom/notification"
   ],
@@ -130,6 +131,11 @@
     "interval": 10,
     "on-click": "~/.config/waybar/scripts/eco.sh toggle",
     "signal": 9
+  },
+  "custom/powersave": {
+    "format": "󰤄",
+    "tooltip-format": "power saving: lock, screen off, keep running",
+    "on-click": "~/.config/waybar/scripts/powersave.sh"
   },
   "battery": {
     "states": {
